@@ -31,5 +31,6 @@ The equivalents of registry keys are named *sections*.
 </TD>
 <TD>
 ![](https://cloud.githubusercontent.com/assets/9470346/5383371/100c2c36-80b1-11e4-8b60-975eca1030c2.PNG)
+![](https://cloud.githubusercontent.com/assets/9470346/5383371/100c2c36-80b1-11e4-8b60-975eca1030c2.PNG)
 </TD>
 </TR></TABLE>
