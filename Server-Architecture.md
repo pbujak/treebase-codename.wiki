@@ -1,5 +1,3 @@
-#summary One-sentence summary of this page.
-
 # Server Architecture =
 
 <wiki:toc max_depth="3" />
