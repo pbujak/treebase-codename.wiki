@@ -1,14 +1,14 @@
-# Server Architecture =
+## Server Architecture
 
 <wiki:toc max_depth="3" />
 ----
-## Logical Schema
+### Logical Schema
 [https://treebase.googlecode.com/svn/images/ServerArchitecture.PNG]
 
 ----
-## Description
+### Description
 
-### Storage Subsystem
+#### Storage Subsystem
 
  The storage subsystem handles the [FileFormat#Page_Layer page layer] for each storage. Each database file is treated as a separate storage unit. [#Junction_Mechanism Junctions] are used to map all storages into the namespace. 
  Two storages are managed differently, than the ordinary storages related to files. The first storage is located in memory, it contains the [DatabaseStructure standard database sections]. These sections are volatile, so they are created each time, during the engine startup. The second is located in a temporary file. It is not mapped into namespace, but used internally for [ClientProgramming#Section_operations snapshots]. It is also prepared for future implementation of [FutureImprovements#Transactions transactions].
