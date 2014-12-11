@@ -1,5 +1,3 @@
-## Server Architecture
-
 <wiki:toc max_depth="3" />
 ----
 ### Logical Schema
