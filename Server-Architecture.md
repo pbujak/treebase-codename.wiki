@@ -14,8 +14,11 @@
 
 ![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/StorageCaching.png)
 
-* Related Classes
-
+* **Related Classes**
+* `DataPage::TPageCache`
+* `Storage::TStorage` and subclasses 
+* `Storage::TStorageHandlerTask`
+* `Storage::TDataFile`
 
 || *Related Classes* ||
 || {{{DataPage::TPageCache}}} ||
