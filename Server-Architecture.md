@@ -14,7 +14,7 @@
  Two storages are managed differently, than the ordinary storages related to files. The first storage is located in memory, it contains the [DatabaseStructure standard database sections]. These sections are volatile, so they are created each time, during the engine startup. The second is located in a temporary file. It is not mapped into namespace, but used internally for [ClientProgramming#Section_operations snapshots]. It is also prepared for future implementation of [FutureImprovements#Transactions transactions].
  In case of file storage the separate thread is created for each file. It processes the requests of page loading into core cache of each storage unit. When the cache is full, the LRU pages are discarded, dirty discarded pages are stored in pre-write temporary file.
 
-![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/StorageCaching.PNG)
+![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/StorageCaching.png)
 
 || *Related Classes* ||
 || {{{DataPage::TPageCache}}} ||
