@@ -23,7 +23,7 @@
 || {{{Storage::TAdvPageRef}}} ||
 
 ----
-### Segment Manager
+#### Segment Manager
  The segment manager is responsible for [FileFormat#Segment_Layer segment layer] handling. It translates in-segment relative pages numbers to absolute page numbers and _vice versa_, allocates space for new pages within segment, handles creation and deletion of segments.
 
 || *Related Functions And Classes* ||
@@ -33,7 +33,7 @@
 || {{{SEGMENT_*}}} functions ||
 
 ----
-### Database Page Compacting Daemon
+#### Database Page Compacting Daemon
  When some, not neccessarily adjacent pages are deleted, the structure of file is no longer contiguous, the gaps appear. It leads to situation, when the database file takes far more disk space, than it could.
  So, the compacting mechanism is very desirable. It is implemented in a separate thread, that is active only when no client application is running (it is achieved by lock of the {{{TDBManager}}} object).
  
@@ -42,7 +42,7 @@
 || {{{TCompactTask}}} ||
 
 ----
-### Data Manager
+#### Data Manager
  The task of data manager is to manage lower part of [FileFormat#Section_And_BLOB_Layer section layer]. Its code implements the structure of data blocks related to items, and associated operations such as adding, modifying, deleting items etc.
 
 || *Related Functions And Classes* ||
@@ -51,7 +51,7 @@
 || {{{Util::Segment::*}}} functions ||
 
 ----
-=== Sections Handling ===
+#### Sections Handling
  The purpose of its subsystem is in order to handle upper part of [FileFormat#Section_And_BLOB_Layer section layer]. The [#Data_Manager data manager] itself does not understand the difference between section items and subsections. Just this module (Section Handling) manages the special treatment of subsections.
  Besides it is responsible for opening, closing sections and, resolving and other section operations.
 
@@ -60,7 +60,7 @@
 || {{{SECTION_*}}} functions ||
 
 ----
-### Junction Mechanism
+#### Junction Mechanism
  Only the memory storage is directly mapped into namespace "\". The other storages require some extra solutions to be visible in the namespace. It is the task of the junction mechanism.
  A *junction point* is a pair of source and target sections addresses represented by database and segment ID. 
 {{{
@@ -82,7 +82,7 @@ source( databaseId, segmentId ) -> target(databaseId, segmentId )
 || {{{Junction::*}}} functions ||
 
 ----
-### Security Manager
+#### Security Manager
  Each section has an associated entity about _security attributes_. In fact it is managed at segment layer - each dynamically created segment has an associated information about its _security attributes_. The security attributes are stored in a special purpose segment, one for each storage. The users are identified by internal UIDs represented in UUID format.
 
 || *Related Functions And Classes* ||
@@ -90,7 +90,7 @@ source( databaseId, segmentId ) -> target(databaseId, segmentId )
 || {{{Security::TSecurityAttributes}}} ||
 
 ----
-### Session Management And Authentication Services
+#### Session Management And Authentication Services
  This is an intermediate layer between OS users and the [#Security_Manager security manager]. It translates the OS user IDs to the internal IDs and _vice versa_. Besides it is responsible for proper initialization of [#Junction_Mechanism junction points] for sections _\!CurrentUser_ and _\!LocalMachine_.
 
 || *Related Functions* ||
@@ -98,7 +98,7 @@ source( databaseId, segmentId ) -> target(databaseId, segmentId )
 || {{{Session::*}}} functions ||
 
 ----
-### System Status
+#### System Status
  It is responsible for showing the information about system resources in  the _\System\Status_ section. The daemon thread periodically analyses the internal status table and updates the corresponding in-memory sections.
 
 || *Related Functions And Classes* ||
