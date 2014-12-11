@@ -3,7 +3,7 @@
 <wiki:toc max_depth="3" />
 ----
 ### Logical Schema
-[https://treebase.googlecode.com/svn/images/ServerArchitecture.PNG]
+![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/ServerArchitecture.PNG)
 
 ----
 ### Description
