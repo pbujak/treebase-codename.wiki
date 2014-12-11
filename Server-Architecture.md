@@ -1,4 +1,4 @@
-<wiki:toc max_depth="3" />
+<wiki:toc max_depth="5" />
 ----
 ### Logical Schema
 ![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/ServerArchitecture.PNG)
