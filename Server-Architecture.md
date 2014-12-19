@@ -70,8 +70,17 @@ source( databaseId, segmentId ) -> target(databaseId, segmentId )
  There are 2 kinds of junction points _global_ and _local_, that are used only by one thread. Junction points can be compound, that are both global and local. Let us consider _\!CurrentUser_. The segment corresponding to section _!CurrentUser_ on memory storages is first globally translated to reserved value ( -1, 10 ). Later it is locally translated to the segment related the current user.
 
 <table border="1">
-<tr>  
-<td>aaa</tr>
+<tr>
+	<th>Junction Point</th>
+	<th>Target</th>
+</tr>
+<tr>
+	<th>\CurrentUser</th>
+	<td>\RootStorage\Users\<i>CurrentUserId</i></td>
+</tr>
+<tr>
+	<th>\LocalMachine</th>
+	<td>\!RootStorage\Users\<i>ComputerName</i></td>
 </tr>
 </table>
 ||   *Junction Point* || *Target* ||
