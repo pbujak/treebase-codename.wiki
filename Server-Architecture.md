@@ -19,51 +19,45 @@
 * `Storage::TStorage` and subclasses 
 * `Storage::TStorageHandlerTask`
 * `Storage::TDataFile`
-
-|| *Related Classes* ||
-|| {{{DataPage::TPageCache}}} ||
-|| {{{Storage::TStorage}}} and subclasses ||
-|| {{{Storage::TStorageHandlerTask}}} ||
-|| {{{Storage::TDataFile}}} ||
-|| {{{Storage::TTempFile}}} ||
-|| {{{Storage::TAdvPageRef}}} ||
+* `Storage::TTempFile`
+* `Storage::TAdvPageRef`
 
 ----
 #### Segment Manager
  The segment manager is responsible for [FileFormat#Segment_Layer segment layer] handling. It translates in-segment relative pages numbers to absolute page numbers and _vice versa_, allocates space for new pages within segment, handles creation and deletion of segments.
 
-|| *Related Functions And Classes* ||
-|| {{{Storage::TStoragePageAlloc}}} ||
-|| {{{TSegment}}} ||
-|| {{{TAdvancedSegment}}} ||
-|| {{{SEGMENT_*}}} functions ||
+* **Related Functions And Classes**
+* `Storage::TStoragePageAlloc`
+* `TSegment`
+* `TAdvancedSegment`
+* `SEGMENT_*` functions
 
 ----
 #### Database Page Compacting Daemon
  When some, not neccessarily adjacent pages are deleted, the structure of file is no longer contiguous, the gaps appear. It leads to situation, when the database file takes far more disk space, than it could.
  So, the compacting mechanism is very desirable. It is implemented in a separate thread, that is active only when no client application is running (it is achieved by lock of the {{{TDBManager}}} object).
  
-|| *Related Classes* ||
-|| {{{TCompactBase}}} ||
-|| {{{TCompactTask}}} ||
+* **Related Classes**
+* `TCompactBase`
+* `TCompactTask`
 
 ----
 #### Data Manager
  The task of data manager is to manage lower part of [FileFormat#Section_And_BLOB_Layer section layer]. Its code implements the structure of data blocks related to items, and associated operations such as adding, modifying, deleting items etc.
 
-|| *Related Functions And Classes* ||
-|| {{{TSectionSegment}}} ||
-|| {{{TSectionSegmentCompact}}} ||
-|| {{{Util::Segment::*}}} functions ||
+* **Related Functions And Classes**
+* `TSectionSegment`
+* `TSectionSegmentCompact`
+* `Util::Segment::*` functions
 
 ----
 #### Sections Handling
  The purpose of its subsystem is in order to handle upper part of [FileFormat#Section_And_BLOB_Layer section layer]. The [#Data_Manager data manager] itself does not understand the difference between section items and subsections. Just this module (Section Handling) manages the special treatment of subsections.
  Besides it is responsible for opening, closing sections and, resolving and other section operations.
 
-|| *Related Functions And Classes* ||
-|| {{{TSection}}} ||
-|| {{{SECTION_*}}} functions ||
+* **Related Functions And Classes**
+* `TSection`
+* `SECTION_*` functions 
 
 ----
 #### Junction Mechanism
