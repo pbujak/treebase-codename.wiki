@@ -75,11 +75,11 @@ source( databaseId, segmentId ) -> target(databaseId, segmentId )
 	<th>Target</th>
 </tr>
 <tr>
-	<th>\CurrentUser</th>
+	<td>\CurrentUser</td>
 	<td>\RootStorage\Users\<i>CurrentUserId</i></td>
 </tr>
 <tr>
-	<th>\LocalMachine</th>
+	<td>\LocalMachine</td>
 	<td>\!RootStorage\Users\<i>ComputerName</i></td>
 </tr>
 </table>
