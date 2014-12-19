@@ -80,20 +80,28 @@ source( databaseId, segmentId ) -> target(databaseId, segmentId )
 </tr>
 <tr>
 	<th>\LocalMachine</th>
-	<td>\RootStorage\Users\<i>ComputerName</i></td>
+	<td>\!RootStorage\Users\<i>ComputerName</i></td>
+</tr>
+<tr>
+	<th>\RootStorage</th>
+	<td>The root section of file "treebase.dat"</td>
+</tr>
+<tr>
+	<th>\RootStorage\Users</th>
+	<td>The root section of file "users.dat"</td>
+</tr>
+<tr>
+	<th>\Databases</th>
+	<td>The root section of file "databases.dat"</td>
+</tr>
+<tr>
+	<th>\RootStorage\Databases</th>
+	<td>The root section of file "databases.dat"</td>
 </tr>
 </table>
-||   *Junction Point* || *Target* ||
-|| *\!CurrentUser* || \!RootStorage\Users\_<<!CurrentUserId>>_ ||
-|| *\!LocalMachine* || \!RootStorage\Users\_<<!ComputerName>>_ ||
-|| *\!RootStorage* || The root section of file _treebase.dat_ ||
-|| *\!RootStorage\Users* || The root section of file _users.dat_ ||
-|| *\Databases* || The root section of file _databases.dat_ ||
-|| *\!RootStorage\Databases* || The root section of file _databases.dat_ ||
 
-
-|| *Related Functions* ||
-|| {{{Junction::*}}} functions ||
+* **Related Functions**
+* `Junction::*` functions
 
 ----
 #### Security Manager
