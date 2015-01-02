@@ -1,7 +1,3 @@
-#summary One-sentence summary of this page.
-
-= File Format =
-<wiki:toc max_depth="4" />
 ----
 ## Introduction 
 
@@ -33,12 +29,12 @@ https://treebase.googlecode.com/svn/images/FilePageLayer.PNG
 
  Segments are the logical, variable sized sequences of pages. Each member page has anumber relative to segment regardless of its absolute position within file. In order segments also have number identifiers. Generally the numbers are dynamically allocated while segment creation excluding reserved numbers.
 
-<code language="C++">
+`
 #define SEGID_RESERVED   0x00FFFFFF
 #define SEGID_TABLE      0x00FFFF01
 #define SEGID_SEGMENTDIR 0x00FFFF02
 #define SEGID_SECDATA    0x00FFFF03 
-</code>
+`
 ----
 https://treebase.googlecode.com/svn/images/FileSegmentLogic.PNG
 
