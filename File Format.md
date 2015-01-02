@@ -10,8 +10,7 @@ The data of each file can be considered on 3 separate layers:
 || *Segment* || Logical sequence of pages (not neccessarily adjacent), that can be understood as a file in file ||
 
 Each layer can be treated by a black box by others.
-
-https://treebase.googlecode.com/svn/images/FileLayers.PNG
+![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/FileLayers.PNG)
 
 ----
 ## Page Layer 
@@ -20,7 +19,7 @@ https://treebase.googlecode.com/svn/images/FileLayers.PNG
  The file header is stored in page 0, but it is managed differently, than other pages. First its CRC is not stored after the whole page, but directly follows the header. Seconds the header is not encrypted, because the header itself contains the key.
  When any page is requested to be read, the whole group of 16 pages is prefetched and cached. While storing the adjacent pages are merged into groups, but not exceeding 16 pages.
 
-https://treebase.googlecode.com/svn/images/FilePageLayer.PNG
+![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/FilePageLayers.PNG)
 
  In case of [ServerArchitecture#Storage_Subsystem in-memory] and [ServerArchitecture#Storage_Subsystem temporary] storage the situation looks a litte differently. There is neither CRC computing nor encrypting in this case. In assumption these kinds of storage are not persistent, so data durability need not to be guaranted, but they should be as efficient as possoble.
 
@@ -36,7 +35,7 @@ https://treebase.googlecode.com/svn/images/FilePageLayer.PNG
 #define SEGID_SECDATA    0x00FFFF03 
 `
 ----
-https://treebase.googlecode.com/svn/images/FileSegmentLogic.PNG
+![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/FileSegmentLogic.PNG)
 
  The page relative order numbers within segments must be in any way translated into absolute order numbers in file. It is the task of Page Tables together with Page Table Directory. Each absolute page (let us name it "A") has an associated entry in corresponding Page Table. This entry contains absolute address of page A's successor within segment or value 0, when page A is the last within segment. Each Page Table has 4096 entries. To match a proper table - the absolute page number is divided by 4096, the result is an index into Page Table Directory. The corresponding entry in the directory is an absolute number of first page of the proper Page Table.
 
