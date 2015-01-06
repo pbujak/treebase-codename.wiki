@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/logo.JPG) ## Treebase Codename
+## ![](https://raw.githubusercontent.com/pbujak/treebase-codename/master/images/logo.JPG) Treebase Codename
 
 ### [Go Back](https://github.com/pbujak/treebase-codename/wiki)
 
